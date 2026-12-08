@@ -10,8 +10,8 @@ function drawPills(){const ser=k=>[['inc','รายรับ',COL.inc],['exp','
 document.addEventListener('click',e=>{const b=e.target.closest('.pill[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(a=='sY'){const s=DS.sY||[];DS.sY=v=='all'?null:s.includes(v)?s.filter(x=>x!=v):[...s,v];if(DS.sY&&!DS.sY.length)DS.sY=null}else if(a=='mS'||a=='yS'||a=='sS'){const s=DS[a];DS[a]=s.includes(v)?s.filter(x=>x!=v):[...s,v]}else if(a=='mAvg'||a=='yAvg'||a=='sAvg')DS[a]=!DS[a];else DS[a]=v;saveDS();dash()});
 function seriesDS(G,sel,avg){const out=[];sel.forEach(k=>{const d=G.map(g=>k=='inc'?g.inc:k=='exp'?g.exp:g.inc-g.exp);
-  out.push(k=='net'?{type:'line',label:LBL[k],data:d,borderColor:COL.net,backgroundColor:COL.net,tension:.3,order:0}:{label:LBL[k],data:d,backgroundColor:COL[k]+'cc',borderRadius:4,order:2});
-  if(avg&&G.length){const m=d.reduce((s,x)=>s+x,0)/d.length;out.push({type:'line',_avg:m,label:'⌀ '+LBL[k],data:G.map(()=>m),borderColor:k=='net'?COL.avg:COL[k],borderDash:[6,4],borderWidth:1.5,pointRadius:0,order:1})}});return out}
+  out.push(k=='net'?{type:'line',label:LBL[k],data:d,borderColor:COL.net,backgroundColor:COL.net,tension:.3,borderWidth:1.5,pointRadius:2,pointHoverRadius:4,order:0}:{label:LBL[k],data:d,backgroundColor:COL[k]+'cc',borderRadius:4,order:2});
+  if(avg&&G.length){const m=d.reduce((s,x)=>s+x,0)/d.length;out.push({type:'line',_avg:m,label:'⌀ '+LBL[k],data:G.map(()=>m),borderColor:k=='net'?COL.avg:COL[k],borderDash:[5,4],borderWidth:1,pointRadius:0,order:1})}});return out}
 function dash(){if(!D.length)return;drawPills();const y=$('#dY').value,c=$('#dC').value,t=$('#dT').value,x=$('#dXT').checked,ca=$('#dCat').value,pm=$('#dP').value;
  const base=D.filter(r=>(!c||r._t.curId==c)&&(!t||r._t.typeId==t)&&(!ca||r._t.catId==ca)&&(!pm||r._t.payId==pm)&&(!x||!XCAT.test(r.Category))),R=base.filter(r=>!y||r.Date.startsWith(y));
  const inc=R.reduce((s,r)=>s+(r.Amount>0?r.Amount:0),0),exp=R.reduce((s,r)=>s+(r.Amount<0?-r.Amount:0),0),months=new Set(R.map(r=>r.Date.slice(0,7))).size||1;

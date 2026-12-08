@@ -16,5 +16,14 @@ $('#tB').onclick=e=>{const tr=e.target.closest('tr');if(tr)edit(tr.dataset.id)};
 function edit(id){editId=id||null;const r=D.find(x=>x.ID==id)||{Date:new Date().toISOString().slice(0,10),Currency:'THB',Type:'Personal',Payment:'Cash'};
  const f=$('#frm');F9.forEach(c=>f[c].value=r[c]??'');$('#dlT').textContent=id?'แก้ไข Transaction':'เพิ่ม Transaction';$('#bDel').style.display=$('#bDup').style.display=id?'':'none';$('#dlg').showModal()}
 $('#dlg').onclose=async()=>{const v=$('#dlg').returnValue,f=$('#frm');if(v=='x'||!v)return;
- if(v=='del'){if(confirm('ลบรายการนี้?')){await DB.del('trx',editId);await reload()}return}
+ if(v=='del'){if(await ixConfirm('ลบรายการนี้?')){await DB.del('trx',editId);await reload()}return}
  const o={};F9.forEach(c=>o[c]=f[c].value.trim());o.ID=(v=='save'&&editId)?editId:'';o.edited=true;await saveNamed([o]);await reload()};
+// grouped filter panel: collapse + active chips
+const FP=$('.fpanel');try{if(localStorage.getItem('ixman_fopen')=='1')FP.classList.add('open')}catch(e){}
+$('#fHd').onclick=e=>{if(e.target.closest('.chip b'))return;FP.classList.toggle('open');try{localStorage.setItem('ixman_fopen',FP.classList.contains('open')?'1':'0')}catch(_){};chips()};
+function chips(){const L=[['f1','ตั้งแต่'],['f2','ถึง'],['fT','บัญชี'],['fP','Payment'],['fC','สกุล'],['fCat','หมวด'],['fS',''],['fMin','≥'],['fMax','≤']],out=[];
+ L.forEach(([id,l])=>{const el=$('#'+id);if(!el.value)return;const v=el.tagName=='SELECT'?el.selectedOptions[0].text:id[1]=='1'||id=='f2'?fromISO(el.value):el.value;out.push(`<span class="chip">${l?l+': ':''}${esc(v)}<b data-c="${id}">✕</b></span>`)});
+ $('#fChips').innerHTML=out.join('');$('#fTg').textContent=(FP.classList.contains('open')?'▼':'▶')+' ตัวกรอง'+(out.length?` (${out.length})`:'')}
+$('#fChips').onclick=e=>{const b=e.target.closest('b[data-c]');if(!b)return;e.stopPropagation();$('#'+b.dataset.c).value='';filt()};
+const _filt=filt;filt=function(){_filt();chips()};
+['f1','f2','fT','fCat','fP','fC','fS','fMin','fMax'].forEach(i=>$('#'+i).onchange=filt);

@@ -23,13 +23,15 @@
 <div class="grid2"><div class="card"><div class="chd"><h3>Top Category</h3><div class="pills" id="pCat"></div></div><canvas id="cCat"></canvas></div><div class="card"><h3>Top Vendor (รายจ่าย)</h3><div id="dV"></div></div></div>
 <div class="card"><div class="chd"><h3>แนวโน้มรายปี</h3><div class="pills" id="pYr"></div></div><canvas id="cYr" height="70"></canvas></div></section>
 <!-- TRX -->
-<section id="trx" class="sec"><div class="row">
-<input id="q" placeholder="ค้นหา vendor / note / sub / category..." style="flex:1;min-width:220px">
-<input type="date" id="f1"><input type="date" id="f2">
-<select id="fT" class="typSel"></select><select id="fCat"></select><select id="fP"></select><select id="fC" class="curSel"></select>
-<select id="fS"><option value="">ทั้งหมด</option><option value="ex">รายจ่าย</option><option value="in">รายรับ</option></select>
-<input id="fMin" type="number" placeholder="min |amt|" style="width:95px"><input id="fMax" type="number" placeholder="max |amt|" style="width:95px">
-<button class="btn g" onclick="clrF()">ล้าง</button><button class="btn" onclick="edit()">+ เพิ่ม</button><button class="btn g" onclick="expCSV(view)">Export ผลลัพธ์</button></div>
+<section id="trx" class="sec">
+<div class="row"><input id="q" placeholder="ค้นหา vendor / note / sub / category..." style="flex:1;min-width:200px"><button class="btn" onclick="edit()">+ เพิ่ม</button><button class="btn g" onclick="expCSV(view)">Export ผลลัพธ์</button></div>
+<div class="fpanel"><div class="fhd" id="fHd"><span id="fTg">▶ ตัวกรอง</span><span id="fChips" class="chips"></span><button class="btn g" style="margin-left:auto;padding:4px 10px" onclick="event.stopPropagation();clrF()">ล้าง</button></div>
+<div class="fbody" id="fBody">
+<div class="fg"><div class="fl">📅 ช่วงเวลา</div><div class="fc"><input type="date" id="f1"><span class="mu">ถึง</span><input type="date" id="f2"></div></div>
+<div class="fg"><div class="fl">🏦 บัญชี / การจ่าย</div><div class="fc"><select id="fT" class="typSel"></select><select id="fP"></select><select id="fC" class="curSel"></select></div></div>
+<div class="fg"><div class="fl">🏷 หมวด</div><div class="fc"><select id="fCat"></select></div></div>
+<div class="fg"><div class="fl">💰 ยอดเงิน</div><div class="fc"><select id="fS"><option value="">รับ+จ่าย</option><option value="ex">รายจ่าย</option><option value="in">รายรับ</option></select><input id="fMin" type="number" placeholder="ขั้นต่ำ"><span class="mu">–</span><input id="fMax" type="number" placeholder="สูงสุด"></div></div>
+</div></div>
 <div class="row mu" id="tSum"></div>
 <div class="card tw"><table><thead><tr><th data-k="Date">วันที่</th><th data-k="Type">บัญชี</th><th data-k="Category">Category</th><th data-k="Subcategory">Sub</th><th data-k="Vendor">Vendor</th><th data-k="Payment">Payment</th><th class="n" data-k="Amount">Amount</th><th data-k="Note">Note</th></tr></thead><tbody id="tB"></tbody></table></div>
 <div class="row"><button class="btn g" onclick="pg(-1)">◀</button><span id="pgI"></span><button class="btn g" onclick="pg(1)">▶</button></div></section>
@@ -78,6 +80,7 @@
 <label>Amount (ติดลบ = รายจ่าย)</label><input name="Amount" type="number" step="0.01" required><label>Note</label><textarea name="Note" rows="2"></textarea>
 <div class="row" style="margin-top:12px"><button class="btn" value="save">บันทึก</button><button class="btn g" value="dup" id="bDup">ทำซ้ำ</button><button class="btn r" value="del" id="bDel">ลบ</button><button class="btn g" value="x" formnovalidate>ยกเลิก</button></div></form></dialog>
 <datalist id="lT"></datalist><datalist id="lCat"></datalist><datalist id="lSub"></datalist><datalist id="lV"></datalist><datalist id="lP"></datalist><datalist id="lC"></datalist>
+<script src="js/popup.js"></script>
 <script src="js/util.js"></script>
 <script src="js/db.js"></script>
 <script src="js/store.js"></script>
@@ -88,4 +91,5 @@
 <script src="js/ui-master.js"></script>
 <script src="js/ui-data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/scroll-chain.js?v=1"></script>
 </body></html>

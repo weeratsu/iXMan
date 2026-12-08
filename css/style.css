@@ -75,3 +75,18 @@ dialog{width:min(440px,94vw);max-height:90vh;overflow:auto}
 @media(max-width:400px){.kpis{grid-template-columns:1fr}}
 
 th{cursor:pointer;user-select:none}th:hover{color:var(--ac)}th[data-so=a]::after{content:' ▲';color:var(--ac)}th[data-so=d]::after{content:' ▼';color:var(--ac)}
+
+/* styled popup */
+.pp-bg{position:fixed;inset:0;z-index:1000;background:#0f172a80;display:flex;align-items:center;justify-content:center;padding:16px;animation:ppf .15s}
+.pp-bg.out{opacity:0;transition:opacity .15s}
+.pp{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:14px;box-shadow:0 20px 50px #0004;width:min(400px,100%);padding:18px 20px;animation:ppz .18s}
+.pp h3{margin:0 0 8px;font-size:16px}.pp-msg{white-space:pre-line;line-height:1.6;color:var(--tx)}
+.pp-in{width:100%;margin-top:12px}.pp-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.pp-ft .btn{min-width:86px;justify-content:center}
+@keyframes ppf{from{opacity:0}}@keyframes ppz{from{transform:scale(.95);opacity:0}}
+
+/* grouped filter panel */
+.fpanel{background:var(--pn);border:1px solid var(--ln);border-radius:10px;margin-bottom:10px}
+.fhd{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;flex-wrap:wrap}#fTg{font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:var(--hv);color:var(--ac);border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap}.chip b{cursor:pointer;margin-left:6px}
+.fbody{display:none;border-top:1px solid var(--ln);padding:10px 12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 16px}.fpanel.open .fbody{display:grid}
+.fl{font-size:12px;color:var(--mu);margin-bottom:4px}.fc{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.fc>select,.fc>input{flex:1 1 90px;min-width:0}
